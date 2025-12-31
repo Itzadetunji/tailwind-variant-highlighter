@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>Tailwind Variant Test</title>
+	</head>
+	<body>
+		<!-- Basic variants -->
+		<div
+			class="hover:text-red-500 dark:bg-slate-900 md:flex lg:grid-cols-3"
+		></div>
+
+		<!-- With opacity modifiers -->
+		<button class="bg-blue-500/75 hover:bg-blue-600/90 focus:ring-2"></button>
+
+		<!-- Custom bracket values -->
+		<div class="w-[calc(100%_-_2rem)] h-[calc(100vh_-_80px)]"></div>
+
+		<!-- Combined variants and custom values -->
+		<input
+			class="focus:outline-none dark:bg-slate-800 focus:ring-2 focus:ring-blue-500/50"
+		/>
+
+		<!-- Important prefix -->
+		<span class="!text-red-500 !p-4"></span>
+
+		<!-- Complex: nested variants with custom properties -->
+		<div
+			class="group-hover:text-amber-600 dark:group-hover:[&>p]:text-white"
+		></div>
+	</body>
+</html>

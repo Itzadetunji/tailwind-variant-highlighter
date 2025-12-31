@@ -1,0 +1,121 @@
+{
+	"name": "tailwind-variant",
+	"displayName": "Tailwind Variant",
+	"description": "Semantic highlighting for Tailwind CSS variants, modifiers, and custom values",
+	"version": "0.0.1",
+	"engines": {
+		"vscode": "^1.107.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"activationEvents": [
+		"onLanguage:html",
+		"onLanguage:jsx",
+		"onLanguage:tsx",
+		"onLanguage:python",
+		"onLanguage:erb",
+		"onLanguage:haml",
+		"onLanguage:svelte",
+		"onLanguage:vue"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"semanticTokenTypes": [
+			{
+				"id": "tailwindVariant",
+				"superTypes": [
+					"variable"
+				],
+				"description": "Tailwind variant (hover, dark, md, etc.)"
+			},
+			{
+				"id": "tailwindClass",
+				"superTypes": [
+					"variable"
+				],
+				"description": "Tailwind utility class"
+			},
+			{
+				"id": "tailwindBracket",
+				"superTypes": [
+					"variable"
+				],
+				"description": "Square brackets in Tailwind"
+			},
+			{
+				"id": "tailwindOperator",
+				"superTypes": [
+					"operator"
+				],
+				"description": "Operators in Tailwind (/, +, _, etc.)"
+			}
+		],
+		"semanticTokenScopes": [
+			{
+				"scopes": {
+					"tailwindVariant": [
+						"variable.other.tailwind.variant"
+					],
+					"tailwindClass": [
+						"variable.other.tailwind.class"
+					],
+					"tailwindBracket": [
+						"variable.other.tailwind.bracket"
+					],
+					"tailwindOperator": [
+						"variable.other.tailwind.operator"
+					]
+				}
+			}
+		],
+		"configuration": {
+			"title": "Tailwind Variant Highlighter",
+			"properties": {
+				"tailwindVariant.enableHighlighting": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable semantic highlighting for Tailwind CSS"
+				},
+				"tailwindVariant.variantColor": {
+					"type": "string",
+					"default": "#B583D3",
+					"description": "Color for Tailwind variants (hover, dark, md, etc.)"
+				},
+				"tailwindVariant.classColor": {
+					"type": "string",
+					"default": "#AFD9F8",
+					"description": "Color for Tailwind utility classes"
+				},
+				"tailwindVariant.bracketColor": {
+					"type": "string",
+					"default": "#AFD9F8",
+					"description": "Color for square brackets in custom values"
+				},
+				"tailwindVariant.operatorColor": {
+					"type": "string",
+					"default": "#BABABA",
+					"description": "Color for operators (/, +, _, etc.)"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"pretest": "npm run compile && npm run lint",
+		"lint": "eslint src",
+		"test": "vscode-test"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.107.0",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "22.x",
+		"typescript-eslint": "^8.48.1",
+		"eslint": "^9.39.1",
+		"typescript": "^5.9.3",
+		"@vscode/test-cli": "^0.0.12",
+		"@vscode/test-electron": "^2.5.2"
+	}
+}
